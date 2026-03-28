@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medi Nav</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333333;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-y: auto;
+        }
+        .background-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(76, 175, 80, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+        .bg-circle:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        .bg-circle:nth-child(2) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+        .bg-circle:nth-child(3) {
+            width: 120px;
+            height: 120px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        .bg-circle:nth-child(4) {
+            width: 60px;
+            height: 60px;
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            margin-top: 80px;
+            font-size: 2.8em;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            font-weight: 900;
+            color: #1f7a34;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.12);
+            position: relative;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .logo-svg {
+            width: 60px;
+            height: 60px;
+            margin-right: 15px;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+        }
+       
+        .locations {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 50px;
+            width: 100%;
+            max-width: 1300px;
+            justify-items: center;
+            animation: fadeInUp 1s ease-out;
+            margin: 20px 0;
+        }
+        .location {
+            background-color: #4CAF50;
+            color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            width: 180px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        .location:nth-child(1) { animation-delay: 0.1s; }
+        .location:nth-child(2) { animation-delay: 0.1s; }
+        .location:nth-child(3) { animation-delay: 0.1s; }
+        .location:nth-child(4) { animation-delay: 0.1s; }
+        .location:nth-child(5) { animation-delay: 0.1s; }
+        .location:nth-child(6) { animation-delay: 0.2s; }
+        .location:nth-child(7) { animation-delay: 0.2s; }
+        .location:nth-child(8) { animation-delay: 0.2s; }
+        .location:nth-child(9) { animation-delay: 0.2s; }
+        .location:nth-child(10) { animation-delay: 0.2s; }
+        .location:nth-child(11) { animation-delay: 0.3s; }
+        .location:nth-child(12) { animation-delay: 0.3s; }
+        .location:nth-child(13) { animation-delay: 0.3s; }
+        .location:nth-child(14) { animation-delay: 0.3s; }
+        .location:nth-child(15) { animation-delay: 0.3s; }
+        .location:nth-child(16) { animation-delay: 0.4s; }
+        .location:nth-child(17) { animation-delay: 0.4s; }
+        .location:nth-child(18) { animation-delay: 0.4s; }
+        .location:nth-child(19) { animation-delay: 0.4s; }
+        .location:nth-child(20) { animation-delay: 0.4s; }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .location:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+        .location:active {
+            transform: scale(0.95);
+        }
+        .detail-view {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 800px;
+            border-left: 5px solid #4CAF50;
+        }
+        .detail-view.show {
+            display: block;
+        }
+        .detail-view h2 {
+            color: #4CAF50;
+            margin-top: 0;
+        }
+        .back-button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background-color 0.3s;
+        }
+        .back-button:hover {
+            background-color: #45a049;
+        }
+        .detail-section {
+            margin-bottom: 15px;
+        }
+        .detail-section h3 {
+            color: #4CAF50;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation">
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+    </div>
+    <div class="logo">
+        <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="pinGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#4CAF50;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#2E7D32;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            <!-- Location pin outline -->
+            <path d="M50 10 C30 10, 15 25, 15 45 L15 75 C15 85, 25 95, 50 95 C75 95, 85 85, 85 75 L85 45 C85 25, 70 10, 50 10 Z" fill="none" stroke="url(#pinGradient)" stroke-width="4"/>
+            <!-- Plus symbol -->
+            <g stroke="#4CAF50" stroke-width="4" stroke-linecap="round">
+                <line x1="40" y1="50" x2="60" y2="50"/>
+                <line x1="50" y1="40" x2="50" y2="60"/>
+            </g>
+        </svg>
+        MediNav
+    </div>
+    <div class="locations" id="locations">
+        <div class="location" onclick="showDetails('Reception')">Reception</div>
+        <div class="location" onclick="showDetails('Emergency')">Emergency</div>
+        <div class="location" onclick="showDetails('Pharmacy')">Pharmacy</div>
+        <div class="location" onclick="showDetails('Radiology')">Radiology</div>
+        <div class="location" onclick="showDetails('Surgery')">Surgery</div>
+        <div class="location" onclick="showDetails('ICU')">ICU</div>
+        <div class="location" onclick="showDetails('Maternity')">Maternity</div>
+        <div class="location" onclick="showDetails('Pediatrics')">Pediatrics</div>
+        <div class="location" onclick="showDetails('Cardiology')">Cardiology</div>
+        <div class="location" onclick="showDetails('Neurology')">Neurology</div>
+        <div class="location" onclick="showDetails('ENT')">ENT</div>
+        <div class="location" onclick="showDetails('Oncology')">Oncology</div>
+        <div class="location" onclick="showDetails('Dermatology')">Dermatology</div>
+        <div class="location" onclick="showDetails('Orthopedics')">Orthopedics</div>
+        <div class="location" onclick="showDetails('Ophthalmology')">Ophthalmology</div>
+        <div class="location" onclick="showDetails('Urology')">Urology</div>
+        <div class="location" onclick="showDetails('Gastroenterology')">Gastroenterology</div>
+        <div class="location" onclick="showDetails('Psychiatry')">Psychiatry</div>
+        <div class="location" onclick="showDetails('Endocrinology')">Endocrinology</div>
+        <div class="location" onclick="showDetails('Nephrology')">Nephrology</div>
+    </div>
+    <div class="detail-view" id="detail-view">
+        <button class="back-button" onclick="goBack()">Back to Locations</button>
+        <div id="detail-content"></div>
+    </div>
+
+    <script>
+        const hospitalData = {
+            Reception: {
+                location: "Ground Floor, Main Entrance",
+                doctors: ["Dr. Alice Johnson (Administrative Head)"],
+                specialty: "Patient registration and information",
+                details: "The reception is the first point of contact for all visitors and patients. Staff here handle check-ins, provide directions, and assist with general inquiries."
+            },
+            Emergency: {
+                location: "Ground Floor, East Wing",
+                doctors: ["Dr. Robert Smith (Emergency Medicine)", "Dr. Sarah Lee (Trauma Surgery)"],
+                specialty: "24/7 emergency care and trauma response",
+                details: "The Emergency Department provides immediate medical care for acute illnesses and injuries. It operates around the clock with specialized staff trained in emergency medicine."
+            },
+            Pharmacy: {
+                location: "Ground Floor, West Wing",
+                doctors: ["Dr. Michael Brown (Pharmacist)"],
+                specialty: "Prescription dispensing and medication counseling",
+                details: "Our pharmacy dispenses medications prescribed by hospital physicians and provides counseling on proper medication use and potential side effects."
+            },
+            Radiology: {
+                location: "First Floor, Central Building",
+                doctors: ["Dr. Emily Davis (Radiologist)", "Dr. James Wilson (Interventional Radiology)"],
+                specialty: "Medical imaging and diagnostic procedures",
+                details: "The Radiology Department offers various imaging services including X-rays, CT scans, MRIs, and ultrasound to aid in diagnosis and treatment planning."
+            },
+            Surgery: {
+                location: "Second Floor, Operating Suites",
+                doctors: ["Dr. Lisa Garcia (General Surgery)", "Dr. David Martinez (Cardiothoracic Surgery)"],
+                specialty: "Surgical procedures and operations",
+                details: "Our surgical suites are equipped with state-of-the-art technology for a wide range of surgical procedures, from routine operations to complex surgeries."
+            },
+            ICU: {
+                location: "Third Floor, Intensive Care Unit",
+                doctors: ["Dr. Kevin Taylor (Critical Care)", "Dr. Rachel Anderson (Pulmonology)"],
+                specialty: "Critical care for seriously ill patients",
+                details: "The Intensive Care Unit provides specialized care for patients with life-threatening conditions requiring close monitoring and advanced life support."
+            },
+            Maternity: {
+                location: "Second Floor, Maternity Wing",
+                doctors: ["Dr. Jennifer White (Obstetrics)", "Dr. Thomas Harris (Neonatology)"],
+                specialty: "Prenatal care, delivery, and newborn care",
+                details: "Our maternity services include prenatal care, labor and delivery suites, and specialized care for newborns, ensuring a safe and comfortable experience for mothers and babies."
+            },
+            Pediatrics: {
+                location: "First Floor, Pediatric Wing",
+                doctors: ["Dr. Amanda Clark (Pediatrics)", "Dr. Christopher Lewis (Pediatric Surgery)"],
+                specialty: "Medical care for infants, children, and adolescents",
+                details: "The Pediatrics Department specializes in the medical care of infants, children, and teenagers, addressing both routine check-ups and complex pediatric conditions."
+            },
+            Cardiology: {
+                location: "Second Floor, Heart Center",
+                doctors: ["Dr. Daniel Rodriguez (Cardiology)", "Dr. Sophia Nguyen (Interventional Cardiology)"],
+                specialty: "Heart and cardiovascular diseases",
+                details: "Our Cardiology Department provides comprehensive care for heart conditions, including diagnosis, treatment, and prevention of cardiovascular diseases."
+            },
+            Neurology: {
+                location: "Third Floor, Neurology Center",
+                doctors: ["Dr. Oliver Thompson (Neurology)", "Dr. Isabella Garcia (Neurosurgery)"],
+                specialty: "Brain and nervous system disorders",
+                details: "The Neurology Department specializes in the diagnosis and treatment of disorders affecting the brain, spinal cord, and nervous system."
+            },
+            ENT: {
+                location: "First Floor, ENT Clinic",
+                doctors: ["Dr. William Johnson (Otolaryngology)", "Dr. Emma Davis (Audiology)"],
+                specialty: "Ear, nose, and throat disorders",
+                details: "Our ENT Department provides comprehensive care for conditions affecting the ears, nose, throat, and related structures of the head and neck."
+            },
+            Oncology: {
+                location: "Fourth Floor, Cancer Center",
+                doctors: ["Dr. Nathan Brown (Medical Oncology)", "Dr. Olivia Martinez (Radiation Oncology)"],
+                specialty: "Cancer diagnosis and treatment",
+                details: "The Oncology Department offers multidisciplinary cancer care including chemotherapy, radiation therapy, and supportive care services."
+            },
+            Dermatology: {
+                location: "First Floor, Dermatology Clinic",
+                doctors: ["Dr. Ava Wilson (Dermatology)", "Dr. Ethan Taylor (Dermatopathology)"],
+                specialty: "Skin, hair, and nail disorders",
+                details: "Our Dermatology services cover the diagnosis and treatment of various skin conditions, from common rashes to complex dermatological diseases."
+            },
+            Orthopedics: {
+                location: "Second Floor, Orthopedic Center",
+                doctors: ["Dr. Lucas Anderson (Orthopedic Surgery)", "Dr. Mia Rodriguez (Sports Medicine)"],
+                specialty: "Bone, joint, and musculoskeletal disorders",
+                details: "The Orthopedics Department specializes in the treatment of injuries and diseases of the musculoskeletal system, including bones, joints, ligaments, and muscles."
+            },
+            Ophthalmology: {
+                location: "First Floor, Eye Clinic",
+                doctors: ["Dr. Sophia Lee (Ophthalmology)", "Dr. Benjamin Clark (Retinal Surgery)"],
+                specialty: "Eye and vision disorders",
+                details: "Our Ophthalmology Department provides comprehensive eye care including vision exams, treatment of eye diseases, and surgical procedures for vision correction."
+            },
+            Urology: {
+                location: "Second Floor, Urology Center",
+                doctors: ["Dr. Oliver Martinez (Urology)", "Dr. Emma Davis (Urologic Oncology)"],
+                specialty: "Urinary tract and male reproductive system",
+                details: "The Urology Department specializes in the diagnosis and treatment of conditions affecting the urinary tract and male reproductive organs."
+            },
+            Gastroenterology: {
+                location: "Third Floor, Digestive Health Center",
+                doctors: ["Dr. Liam Johnson (Gastroenterology)", "Dr. Ava Wilson (Hepatology)"],
+                specialty: "Digestive system disorders",
+                details: "Our Gastroenterology services focus on the diagnosis and treatment of disorders of the digestive tract, liver, and pancreas."
+            },
+            Psychiatry: {
+                location: "Fourth Floor, Mental Health Center",
+                doctors: ["Dr. Noah Taylor (Psychiatry)", "Dr. Isabella Garcia (Child Psychiatry)"],
+                specialty: "Mental health and psychiatric disorders",
+                details: "The Psychiatry Department provides comprehensive mental health care including diagnosis, therapy, and medication management for various psychiatric conditions."
+            },
+            Endocrinology: {
+                location: "Third Floor, Endocrine Clinic",
+                doctors: ["Dr. Elijah Brown (Endocrinology)", "Dr. Charlotte Lee (Diabetology)"],
+                specialty: "Hormonal and metabolic disorders",
+                details: "Our Endocrinology Department specializes in the diagnosis and treatment of hormonal imbalances and metabolic disorders including diabetes and thyroid conditions."
+            },
+            Nephrology: {
+                location: "Third Floor, Kidney Center",
+                doctors: ["Dr. Mason Anderson (Nephrology)", "Dr. Harper Rodriguez (Transplant Nephrology)"],
+                specialty: "Kidney and renal disorders",
+                details: "The Nephrology Department provides specialized care for kidney diseases, including dialysis, transplantation, and management of chronic kidney conditions."
+            }
+        };
+
+        function showDetails(category) {
+            const locationsDiv = document.getElementById('locations');
+            const detailView = document.getElementById('detail-view');
+            const detailContent = document.getElementById('detail-content');
+            
+            locationsDiv.style.display = 'none';
+            detailView.classList.add('show');
+            
+            const data = hospitalData[category];
+            detailContent.innerHTML = `
+                <h2>${category}</h2>
+                <div class="detail-section">
+                    <h3>Location</h3>
+                    <p>${data.location}</p>
+                </div>
+                <div class="detail-section">
+                    <h3>Doctors</h3>
+                    <ul>
+                        ${data.doctors.map(doctor => `<li>${doctor}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="detail-section">
+                    <h3>Specialty</h3>
+                    <p>${data.specialty}</p>
+                </div>
+                <div class="detail-section">
+                    <h3>Details</h3>
+                    <p>${data.details}</p>
+                </div>
+            `;
+            
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goBack() {
+            const locationsDiv = document.getElementById('locations');
+            const detailView = document.getElementById('detail-view');
+            
+            detailView.classList.remove('show');
+            locationsDiv.style.display = 'grid';
+            
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
